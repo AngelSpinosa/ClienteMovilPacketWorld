@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/curve_lines" android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:padding="20dp"
+        android:elevation="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/icon"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/ic_logo"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Detalle del Envío"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#002B59"/> </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="#0047AB"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:id="@+id/guia_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Guía:"
+            android:textStyle="bold"
+            android:textColor="#002B59"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/guia_valor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Valor de la Guía]"
+            android:textSize="18sp"
+            android:layout_marginBottom="12dp"
+            android:textColor="#000000"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/origen_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Origen:"
+            android:textStyle="bold"
+            android:textColor="#002B59"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/origen_valor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Valor del Origen]"
+            android:layout_marginBottom="12dp"
+            android:textColor="#000000"/>
+
+        <TextView
+            android:id="@+id/destino_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Destino:"
+            android:textStyle="bold"
+            android:textColor="#002B59"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/destino_valor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Valor del Destino]"
+            android:layout_marginBottom="12dp"
+            android:textColor="#000000"/>
+
+        <TextView
+            android:id="@+id/paquetes_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Paquetes:"
+            android:textStyle="bold"
+            android:textColor="#002B59"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/paquetes_valor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Valor de Paquetes]"
+            android:layout_marginBottom="12dp"
+            android:textColor="#000000"/>
+
+        <TextView
+            android:id="@+id/estatus_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Estatus:"
+            android:textStyle="bold"
+            android:textColor="#002B59"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/estatus_valor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Valor del Estatus]"
+            android:layout_marginBottom="16dp"
+            android:textColor="#0047AB" android:textStyle="bold"
+            android:textSize="18sp"/>
+
+        <TextView
+            android:id="@+id/cliente_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cliente:"
+            android:textStyle="bold"
+            android:textColor="#002B59"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/cliente_valor"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="[Valor del Cliente]"
+            android:layout_marginBottom="24dp"
+            android:textColor="#000000"
+            />
+
+        <Button
+            android:id="@+id/btn_actualizar_estatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="ACTUALIZAR ESTATUS"
+            android:backgroundTint="#0047AB" android:fontFamily="sans-serif-medium"
+            android:textColor="@android:color/white"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"/>
+
+    </LinearLayout>
+
+</ScrollView>

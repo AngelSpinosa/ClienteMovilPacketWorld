@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="600dp"
+    android:height="800dp"
+    android:viewportWidth="600"
+    android:viewportHeight="800">
+
+    <!-- Fondo con degradado azul -->
+    <path
+        android:fillColor="#2196F3"
+        android:pathData="M0,0 H600 V800 H0 Z" />
+
+    <!-- Curvas decorativas superiores -->
+    <path
+        android:fillColor="#64B5F6"
+        android:pathData="M0,150 Q300,50 600,150 V0 H0 Z" />
+
+    <!-- Curvas decorativas inferiores -->
+    <path
+        android:fillColor="#1976D2"
+        android:pathData="M0,650 Q300,750 600,650 V800 H0 Z" />
+
+    <!-- Detalles circulares -->
+    <path
+        android:fillColor="#BBDEFB"
+        android:pathData="M500,100 A50,50 0 1,1 499,100" />
+    <path
+        android:fillColor="#BBDEFB"
+        android:pathData="M100,700 A30,30 0 1,1 99,700" />
+
+</vector>

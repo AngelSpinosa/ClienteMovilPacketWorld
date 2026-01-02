@@ -1,107 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@drawable/curve_lines">
+    android:background="#E8EAFF">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:background="#001F3F"
-        android:padding="16dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
-
-            <ImageView
-                android:id="@+id/profile_icon"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:src="@drawable/ic_logo"
-                android:layout_marginEnd="12dp" />
-
-            <TextView
-                android:id="@+id/title"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Lista Envios Asignados"
-                android:textSize="24sp"
-                android:textStyle="bold"
-                android:textColor="@android:color/white"/>
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="#0047AB"
-            android:layout_marginBottom="8dp"/>
+    <!-- Tarjeta Principal (Contenedor) -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_margin="16dp"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:cardBackgroundColor="@android:color/white"
+        app:strokeColor="@android:color/transparent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="#0047AB"
-            android:padding="10dp"
-            android:elevation="2dp">
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-            <TextView
-                android:id="@+id/header_numero_guia"
-                android:layout_width="0dp"
+            <!-- Header: Título e Icono de App -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:id="@+id/profile_icon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_logo"
+                    android:layout_marginEnd="12dp"
+                    android:contentDescription="Icono App" />
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Envíos Asignados"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#002B59"
+                    android:fontFamily="sans-serif-black"/>
+            </LinearLayout>
+
+            <!-- Divisor Sutil -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="#0047AB"
+                android:alpha="0.1"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Encabezados de la Tabla (Estilo Píldora) -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="10dp"
+                app:cardBackgroundColor="#0047AB"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:id="@+id/header_numero_guia"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Guía"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/header_direccion_destino"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="2"
+                        android:text="Destino"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"/>
+
+                    <TextView
+                        android:id="@+id/header_estatus"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Estatus"
+                        android:textColor="@android:color/white"
+                        android:textStyle="bold"
+                        android:textSize="14sp"
+                        android:gravity="end"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Lista de Envíos -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recycler_view_envios"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
                 android:layout_weight="1"
-                android:text="Guía"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:textSize="14sp" />
+                android:paddingTop="4dp"
+                android:layout_marginBottom="12dp"
+                tools:listitem="@layout/item_envio"/>
 
-            <TextView
-                android:id="@+id/header_direccion_destino"
-                android:layout_width="0dp"
+            <!-- Botón Ir a Perfil (Estilo FAB) -->
+            <!-- Usamos FloatingActionButton para un look moderno de botón circular -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/ir_perfil"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:text="Dirección de Destino"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:textSize="14sp" />
+                android:layout_gravity="end"
+                android:src="@drawable/ic_usuario"
+                app:backgroundTint="#0004C5"
+                app:tint="@android:color/white"
+                android:contentDescription="Ir a Perfil"
+                app:elevation="4dp"
+                app:fabSize="normal"/>
 
-            <TextView
-                android:id="@+id/header_estatus"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Estatus"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:gravity="end"/>
         </LinearLayout>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler_view_envios"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:paddingTop="4dp"/>
+    </com.google.android.material.card.MaterialCardView>
 
-        <ImageView
-            android:id="@+id/ir_perfil"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:src="@drawable/ic_usuario"
-            android:background="@drawable/circle_blue_background"
-            android:padding="10dp"
-            android:layout_gravity="end"
-            android:layout_marginTop="16dp"
-            android:contentDescription="Ir a Perfil"/>
-
-    </LinearLayout>
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

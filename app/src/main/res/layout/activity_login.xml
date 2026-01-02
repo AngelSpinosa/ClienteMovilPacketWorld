@@ -2,95 +2,143 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/curve_lines">
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/container"
+    android:background="#E8EAFF">
+
+    <!-- ScrollView para asegurar que se vea bien en pantallas pequeñas -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingStart="32dp"
-        android:paddingEnd="32dp"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-        <ImageView
-            android:id="@+id/logo"
-            android:layout_width="180dp"
-            android:layout_height="180dp"
-            android:layout_marginTop="32dp"
-            android:layout_marginBottom="32dp"
-            android:src="@drawable/ic_logo"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
-
-        <TextView
-            android:id="@+id/Tv_personal_numero"
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Número Personal:"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            app:layout_constraintTop_toBottomOf="@id/logo"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            android:padding="24dp">
 
-        <EditText
-            android:id="@+id/personal_numero"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="EMP123"
-            android:inputType="text"
-            android:textColor="#002B59"
-            android:textColorHint="#A9A9A9"
-            android:layout_marginBottom="8dp"
-            app:layout_constraintTop_toBottomOf="@id/Tv_personal_numero"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            <!-- Logo Centrado Superior: Reducido a 120dp -->
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_logo"
+                android:layout_marginTop="32dp"
+                android:contentDescription="Logo App"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toTopOf="@+id/card_container"
+                app:layout_constraintVertical_bias="0.3"/>
 
-        <TextView
-            android:id="@+id/Tv_contrasena"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Contraseña:"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:layout_marginTop="16dp"
-            app:layout_constraintTop_toBottomOf="@id/personal_numero"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            <!-- Tarjeta Contenedora del Formulario -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:strokeColor="@android:color/transparent"
+                android:layout_marginTop="32dp"
+                app:layout_constraintTop_toBottomOf="@id/logo"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
 
-        <EditText
-            android:id="@+id/contrasena"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="****************"
-            android:inputType="textPassword"
-            android:textColor="#002B59"
-            android:textColorHint="#A9A9A9"
-            app:layout_constraintTop_toBottomOf="@id/Tv_contrasena"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="32dp">
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Bienvenido"
+                        android:textSize="28sp"
+                        android:textStyle="bold"
+                        android:textColor="#002B59"
+                        android:gravity="center"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="sans-serif-black"/>
 
-        <Button
-            android:id="@+id/btn_entrar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="ENTRAR"
-            android:layout_marginTop="32dp"
-            android:backgroundTint="#0047AB"
-            android:textColor="@android:color/white"
-            app:layout_constraintTop_toBottomOf="@id/contrasena"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Inicia sesión para continuar"
+                        android:textSize="14sp"
+                        android:textColor="#757575"
+                        android:gravity="center"
+                        android:layout_marginBottom="32dp"/>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+                    <!-- Campo Número Personal -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:hint="Número Personal"
+                        app:boxStrokeColor="#0047AB"
+                        app:hintTextColor="#0047AB"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        android:layout_marginBottom="16dp">
 
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/personal_numero"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="text"
+                            android:textColor="#002B59"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Campo Contraseña -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:hint="Contraseña"
+                        app:boxStrokeColor="#0047AB"
+                        app:hintTextColor="#0047AB"
+                        app:endIconMode="password_toggle"
+                        app:endIconTint="#0047AB"
+                        app:startIconDrawable="@android:drawable/ic_lock_idle_lock"
+                        app:startIconTint="#0047AB"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        android:layout_marginBottom="32dp">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/contrasena"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="textPassword"
+                            android:textColor="#002B59"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Botón Entrar -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_entrar"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:text="ENTRAR"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:backgroundTint="#0004C5"
+                        app:cornerRadius="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:elevation="4dp"/>
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

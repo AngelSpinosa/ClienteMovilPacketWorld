@@ -1,4 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PacketWorld</string>
+
+
+    <!-- Pantalla Login -->
+    <string name="login_bienvenido" translatable="false">Bienvenido</string>
+    <string name="login_subtitulo" translatable="false">Inicia sesión para continuar</string>
+    <string name="lbl_numero_personal" translatable="false">Número Personal</string>
+    <string name="btn_entrar" translatable="false">ENTRAR</string>
+
+    <!-- Pantalla Envíos Asignados -->
+    <string name="titulo_envios_asignados" translatable="false">Envíos Asignados</string>
+    <string name="columna_guia" translatable="false">Guía</string>
+    <string name="columna_destino" translatable="false">Destino</string>
+    <string name="columna_estatus" translatable="false">Estatus</string>
+    <string name="desc_ir_perfil" translatable="false">Ir a Perfil</string>
+
+    <!-- Pantalla Actualizar Perfil - General -->
+    <string name="actualizar_perfil_titulo" translatable="false">Actualizar Perfil</string>
+    <string name="desc_icono_perfil" translatable="false">Icono de Perfil</string>
+    <string name="desc_cerrar_sesion" translatable="false">Cerrar Sesión</string>
+    <string name="btn_cambiar_foto" translatable="false">Cambiar foto de perfil</string>
+    <string name="btn_guardar_cambios" translatable="false">GUARDAR CAMBIOS</string>
+
+    <!-- Pantalla Actualizar Perfil - Formulario -->
+    <string name="lbl_nombre" translatable="false">Nombre(s)</string>
+    <string name="lbl_apellido_paterno" translatable="false">Apellido Paterno</string>
+    <string name="lbl_apellido_materno" translatable="false">Apellido Materno</string>
+    <string name="lbl_curp" translatable="false">CURP</string>
+    <string name="lbl_correo" translatable="false">Correo</string>
+    <string name="lbl_contrasena" translatable="false">Contraseña</string>
+    <string name="lbl_numero_licencia" translatable="false">Número de Licencia</string>
 </resources>

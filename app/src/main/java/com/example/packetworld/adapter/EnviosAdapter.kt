@@ -38,11 +38,11 @@ class EnviosAdapter(
 
         // Configura el icono según el estado normalizado
         when (normalizarEstado(envio.estadoDeEnvio)) {
-            "entregado" -> holder.ivEstatus.setImageResource(android.R.drawable.checkbox_on_background)
-            "en transito" -> holder.ivEstatus.setImageResource(R.drawable.ic_en_camino)
-            "pendiente" -> holder.ivEstatus.setImageResource(android.R.drawable.ic_dialog_alert)
-            "cancelado" -> holder.ivEstatus.setImageResource(android.R.drawable.ic_menu_close_clear_cancel)
-            "detenido" -> holder.ivEstatus.setImageResource(android.R.drawable.ic_media_pause)
+            "entregado" -> holder.ivEstatus.setImageResource(R.drawable.ic_recibido)
+            "en transito" -> holder.ivEstatus.setImageResource(R.drawable.ic_camino)
+            "pendiente" -> holder.ivEstatus.setImageResource(R.drawable.ic_pendiente)
+            "cancelado" -> holder.ivEstatus.setImageResource(R.drawable.ic_cancelado)
+            "detenido" -> holder.ivEstatus.setImageResource(R.drawable.ic_detenido)
             else -> holder.ivEstatus.setImageResource(android.R.drawable.ic_menu_help)
         }
 
@@ -70,6 +70,6 @@ class EnviosAdapter(
             .replace("ó", "o")
             .replace("ú", "u")
             .replace("[^a-z\\s]".toRegex(), "")
-                .trim()
+            .trim()
     }
 }

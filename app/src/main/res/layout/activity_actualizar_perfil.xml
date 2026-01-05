@@ -18,7 +18,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Tarjeta Principal -->
+            <!-- Tarjeta Principal con Diseño Moderno -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -102,9 +102,9 @@
                         android:textStyle="bold"
                         android:layout_marginBottom="16dp"/>
 
-                    <!-- Formulario -->
+                    <!-- FORMULARIO: Usando Strings y TextInputEditText -->
 
-                    <!-- Nombre -->
+                    <!-- Nombre (ID original: nombre) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -128,7 +128,7 @@
                             android:textColor="#002B59"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Apellido Paterno -->
+                    <!-- Apellido Paterno (ID original: apellido_paterno) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -152,7 +152,7 @@
                             android:textColor="#002B59"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Apellido Materno -->
+                    <!-- Apellido Materno (ID original: apellido_materno) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -176,7 +176,7 @@
                             android:textColor="#002B59"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- CURP -->
+                    <!-- CURP (ID original: curp) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -200,7 +200,7 @@
                             android:textColor="#002B59"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Email -->
+                    <!-- Email (ID original: email) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -224,7 +224,7 @@
                             android:textColor="#002B59"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Contraseña -->
+                    <!-- Contraseña (ID original: contrasena) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -250,7 +250,7 @@
                             android:textColor="#002B59"/>
                     </com.google.android.material.textfield.TextInputLayout>
 
-                    <!-- Número de Licencia -->
+                    <!-- Número de Licencia (ID original: numero_licencia) -->
                     <com.google.android.material.textfield.TextInputLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"

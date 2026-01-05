@@ -107,18 +107,80 @@ class EnvioActualizarEstatusActivity : AppCompatActivity() {
 
 
     // ==========================================================
-    // FUNCIONES EXISTENTES
+    // FUNCIONES DE WEB SERVICE Y LÓGICA
     // ==========================================================
+
+
+    private fun actualizarEnvio(idEstatus: Int, callback: (Boolean) -> Unit) {
+
+        // 1. Asigna el nuevo ID de estado al POJO 'envio' que se enviará
+        envio.idEstadoDeEnvio = idEstatus
+
+        // 2. Serializa el objeto 'envio' completo (sintaxis corregida)
+        val gson = Gson()
+        val parametros = gson.toJson(envio)
+
+
+        // 3. Petición Ion al NUEVO endpoint del servidor
+        Ion.with(this@EnvioActualizarEstatusActivity)
+            .load("PUT", "${Constantes().url_ws}/envio/actualizar-estado")
+            .setHeader("Content-Type", "application/json")
+            .setStringBody(parametros)
+            .asString()
+            .setCallback { e, _ ->
+                if (e == null) {
+                    callback(true)
+                } else {
+                    Log.e("ActualizarEnvio", "Error al actualizar el envío: ${e.message}", e)
+                    Toast.makeText(this@EnvioActualizarEstatusActivity, "Error en el servidor al actualizar el estado: ${e.message}", Toast.LENGTH_LONG).show()
+                    callback(false)
+                }
+            }
+    }
+
+
+    private fun enviarCambios(idEstatus: Int, comentario: String, callback: (Boolean) -> Unit) {
+        val fechaActual = SimpleDateFormat("yyyy-MM-dd").format(Date())
+        val historial = HistorialDeEnvio(
+            idHistorialDeEnvio = 0, // <-- CORRECCIÓN CRÍTICA
+            idEstadoDeEnvio = idEstatus,
+            idColaborador = colaborador.idColaborador,
+            colaborador = colaborador.nombre,
+            noGuia = envio.noGuia,
+            motivo = if (comentario.isEmpty()) "S/M" else comentario,
+            tiempoDeCambio = fechaActual
+        )
+
+        val gson = Gson()
+        val parametros = gson.toJson(historial)
+
+        Ion.with(this@EnvioActualizarEstatusActivity)
+            .load("POST", "${Constantes().url_ws}/historial-envio/agregar")
+            .setHeader("Content-Type", "application/json")
+            .setStringBody(parametros)
+            .asString()
+            .setCallback { e, _ ->
+                if (e == null) {
+                    callback(true)
+                } else {
+                    Log.e("EnviarCambios", "Error al guardar el historial: ${e.message}", e)
+                    callback(false)
+                }
+            }
+    }
+
+
+// DENTRO DE EnvioActualizarEstatusActivity.kt
 
     private fun cargarEstatusDesdeWeb() {
         Ion.with(this)
             .load("GET", "${Constantes().url_ws}/envio/obtener-estados-envios")
-            .asString()
-            .setCallback { e, result ->
-                if (e == null) {
+            .asByteArray() // <-- CAMBIO CLAVE 1: Leer la respuesta como bytes crudos
+            .setCallback { e, resultBytes ->
+                if (e == null && resultBytes != null) {
                     try {
-                        val decodedResult = result?.toByteArray(Charsets.ISO_8859_1)?.toString(Charsets.UTF_8) ?: ""
-                        Log.d("EstatusDebug", "Estados decodificados: $decodedResult")
+                        // CAMBIO CLAVE 2: Decodificar los bytes a una String usando UTF-8 (esto arregla los acentos)
+                        val decodedResult = String(resultBytes, Charsets.UTF_8)
 
                         val gson = Gson()
                         listaEstados = gson.fromJson(decodedResult, Array<EstadoEnvio>::class.java).toList()
@@ -128,8 +190,8 @@ class EnvioActualizarEstatusActivity : AppCompatActivity() {
                         Toast.makeText(this, "Error al procesar los datos", Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    Log.e("CargarEstatusError", "Error de conexión: ${e.message}")
-                    Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Log.e("CargarEstatusError", "Error de conexión: ${e?.message}")
+                    Toast.makeText(this, "Error: ${e?.message}", Toast.LENGTH_SHORT).show()
                 }
             }
     }
@@ -152,59 +214,6 @@ class EnvioActualizarEstatusActivity : AppCompatActivity() {
         } else {
             true
         }
-    }
-
-
-    private fun actualizarEnvio(idEstatus: Int, callback: (Boolean) -> Unit) {
-        envio.idEstadoDeEnvio = idEstatus
-
-        val gson = Gson()
-        val parametros = gson.toJson(envio)
-
-        Ion.with(this@EnvioActualizarEstatusActivity)
-            .load("PUT", "${Constantes().url_ws}/envio/editar-envio")
-            .setHeader("Content-Type", "application/json")
-            .setStringBody(parametros)
-            .asString()
-            .setCallback { e, _ ->
-                if (e == null) {
-                    callback(true)
-                } else {
-                    Log.e("ActualizarEnvio", "Error al actualizar el envío", e)
-                    callback(false)
-                }
-            }
-    }
-
-
-    private fun enviarCambios(idEstatus: Int, comentario: String, callback: (Boolean) -> Unit) {
-        val fechaActual = SimpleDateFormat("yyyy-MM-dd").format(Date())
-        val historial = HistorialDeEnvio(
-            idHistorialDeEnvio = 1,
-            idEstadoDeEnvio = idEstatus,
-            idColaborador = colaborador.idColaborador,
-            colaborador = colaborador.nombre,
-            noGuia = envio.noGuia,
-            motivo = if (comentario.isEmpty()) "S/M" else comentario,
-            tiempoDeCambio = fechaActual
-        )
-
-        val gson = Gson()
-        val parametros = gson.toJson(historial)
-
-        Ion.with(this@EnvioActualizarEstatusActivity)
-            .load("POST", "${Constantes().url_ws}/historial-envio/agregar")
-            .setHeader("Content-Type", "application/json")
-            .setStringBody(parametros)
-            .asString()
-            .setCallback { e, _ ->
-                if (e == null) {
-                    callback(true)
-                } else {
-                    Log.e("EnviarCambios", "Error al guardar el historial", e)
-                    callback(false)
-                }
-            }
     }
 
 

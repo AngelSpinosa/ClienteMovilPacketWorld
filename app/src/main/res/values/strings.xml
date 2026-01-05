@@ -2,33 +2,47 @@
 <resources>
     <string name="app_name">PacketWorld</string>
 
-
     <!-- Pantalla Login -->
-    <string name="login_bienvenido" translatable="false">Bienvenido</string>
-    <string name="login_subtitulo" translatable="false">Inicia sesión para continuar</string>
-    <string name="lbl_numero_personal" translatable="false">Número Personal</string>
-    <string name="btn_entrar" translatable="false">ENTRAR</string>
+    <string name="login_bienvenido">Bienvenido</string>
+    <string name="login_subtitulo">Inicia sesión para continuar</string>
+    <string name="lbl_numero_personal">Número Personal</string>
+    <string name="btn_entrar">ENTRAR</string>
 
     <!-- Pantalla Envíos Asignados -->
-    <string name="titulo_envios_asignados" translatable="false">Envíos Asignados</string>
-    <string name="columna_guia" translatable="false">Guía</string>
-    <string name="columna_destino" translatable="false">Destino</string>
-    <string name="columna_estatus" translatable="false">Estatus</string>
-    <string name="desc_ir_perfil" translatable="false">Ir a Perfil</string>
+    <string name="titulo_envios_asignados">Envíos Asignados</string>
+    <string name="columna_guia">Guía</string>
+    <string name="columna_destino">Destino</string>
+    <string name="columna_estatus">Estatus</string>
+    <string name="desc_ir_perfil">Ir a Perfil</string>
 
-    <!-- Pantalla Actualizar Perfil - General -->
-    <string name="actualizar_perfil_titulo" translatable="false">Actualizar Perfil</string>
-    <string name="desc_icono_perfil" translatable="false">Icono de Perfil</string>
-    <string name="desc_cerrar_sesion" translatable="false">Cerrar Sesión</string>
-    <string name="btn_cambiar_foto" translatable="false">Cambiar foto de perfil</string>
-    <string name="btn_guardar_cambios" translatable="false">GUARDAR CAMBIOS</string>
+    <!-- Pantalla Actualizar Perfil -->
+    <string name="actualizar_perfil_titulo">Actualizar Perfil</string>
+    <string name="desc_icono_perfil">Icono de Perfil</string>
+    <string name="desc_cerrar_sesion">Cerrar Sesión</string>
+    <string name="btn_cambiar_foto">Cambiar foto de perfil</string>
+    <string name="btn_guardar_cambios">GUARDAR CAMBIOS</string>
+    <string name="lbl_nombre">Nombre(s)</string>
+    <string name="lbl_apellido_paterno">Apellido Paterno</string>
+    <string name="lbl_apellido_materno">Apellido Materno</string>
+    <string name="lbl_curp">CURP</string>
+    <string name="lbl_correo">Correo</string>
+    <string name="lbl_contrasena">Contraseña</string>
+    <string name="lbl_numero_licencia">Número de Licencia</string>
 
-    <!-- Pantalla Actualizar Perfil - Formulario -->
-    <string name="lbl_nombre" translatable="false">Nombre(s)</string>
-    <string name="lbl_apellido_paterno" translatable="false">Apellido Paterno</string>
-    <string name="lbl_apellido_materno" translatable="false">Apellido Materno</string>
-    <string name="lbl_curp" translatable="false">CURP</string>
-    <string name="lbl_correo" translatable="false">Correo</string>
-    <string name="lbl_contrasena" translatable="false">Contraseña</string>
-    <string name="lbl_numero_licencia" translatable="false">Número de Licencia</string>
+    <!-- Pantalla Actualizar Estatus Envío -->
+    <string name="titulo_actualizar_estatus">Actualizar Estatus</string>
+    <string name="lbl_estatus_envio">Estatus del Envío</string>
+    <string name="hint_comentario">Comentario</string>
+    <string name="helper_comentario">Obligatorio para estatus detenido o cancelado</string>
+
+    <!-- Pantalla Detalles Envío (NUEVOS - Aquí estaba el problema) -->
+    <string name="titulo_detalle_envio">Detalle del Envío</string>
+    <string name="lbl_guia_detalle">Número de Guía:</string>
+    <string name="lbl_origen">Origen:</string>
+    <string name="lbl_destino">Destino:</string>
+    <string name="lbl_paquetes">Paquetes:</string>
+    <string name="lbl_estatus_detalle">Estatus:</string>
+    <string name="lbl_cliente">Cliente:</string>
+    <string name="btn_actualizar_estatus_caps">ACTUALIZAR ESTATUS</string>
+    <string name="valor_default">--</string>
 </resources>

@@ -1,164 +1,208 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/curve_lines" android:padding="16dp">
+    android:background="#E8EAFF">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="@android:color/white"
-        android:padding="20dp"
-        android:elevation="4dp">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="24dp">
 
-            <ImageView
-                android:id="@+id/icon"
-                android:layout_width="34dp"
-                android:layout_height="34dp"
-                android:src="@drawable/ic_logo"
-                android:layout_marginEnd="8dp" />
-
-            <TextView
-                android:id="@+id/title"
-                android:layout_width="wrap_content"
+            <!-- Tarjeta Principal -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Detalle del Envío"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:textColor="#002B59"/> </LinearLayout>
+                app:cardCornerRadius="24dp"
+                app:cardElevation="8dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:strokeColor="@android:color/transparent">
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="#0047AB"
-            android:layout_marginBottom="20dp"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="24dp">
 
-        <TextView
-            android:id="@+id/guia_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Guía:"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:textSize="16sp"/>
+                    <!-- Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="24dp">
 
-        <TextView
-            android:id="@+id/guia_valor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="[Valor de la Guía]"
-            android:textSize="18sp"
-            android:layout_marginBottom="12dp"
-            android:textColor="#000000"
-            android:textStyle="bold"/>
+                        <ImageView
+                            android:id="@+id/icon"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:src="@drawable/ic_logo"
+                            android:contentDescription="Logo"
+                            android:layout_marginEnd="12dp" />
 
-        <TextView
-            android:id="@+id/origen_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Origen:"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:textSize="16sp"/>
+                        <TextView
+                            android:id="@+id/title"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Detalle del Envío"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            android:textColor="#002B59"
+                            android:fontFamily="sans-serif-black"/>
+                    </LinearLayout>
 
-        <TextView
-            android:id="@+id/origen_valor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="[Valor del Origen]"
-            android:layout_marginBottom="12dp"
-            android:textColor="#000000"/>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:background="#0047AB"
+                        android:alpha="0.1"
+                        android:layout_marginBottom="20dp"/>
 
-        <TextView
-            android:id="@+id/destino_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Destino:"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:textSize="16sp"/>
+                    <!-- 1. Guía -->
+                    <TextView
+                        android:id="@+id/guia_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Número de Guía:"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/guia_valor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#002B59"
+                        android:layout_marginBottom="20dp"/>
 
-        <TextView
-            android:id="@+id/destino_valor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="[Valor del Destino]"
-            android:layout_marginBottom="12dp"
-            android:textColor="#000000"/>
+                    <!-- 2. Origen -->
+                    <TextView
+                        android:id="@+id/origen_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Origen:"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/origen_valor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="16sp"
+                        android:textColor="#424242"
+                        android:layout_marginBottom="20dp"/>
 
-        <TextView
-            android:id="@+id/paquetes_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Paquetes:"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:textSize="16sp"/>
+                    <!-- 3. Destino -->
+                    <TextView
+                        android:id="@+id/destino_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Destino:"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/destino_valor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="16sp"
+                        android:textColor="#424242"
+                        android:layout_marginBottom="20dp"/>
 
-        <TextView
-            android:id="@+id/paquetes_valor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="[Valor de Paquetes]"
-            android:layout_marginBottom="12dp"
-            android:textColor="#000000"/>
+                    <TextView
+                        android:id="@+id/paquetes_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Paquetes:"
+                        android:textStyle="bold"
+                        android:textColor="#002B59"
+                        android:textSize="16sp"/>
 
-        <TextView
-            android:id="@+id/estatus_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Estatus:"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:textSize="16sp"/>
+                    <TextView
+                        android:id="@+id/paquetes_valor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="[Valor de Paquetes]"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="20dp"/>
 
-        <TextView
-            android:id="@+id/estatus_valor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="[Valor del Estatus]"
-            android:layout_marginBottom="16dp"
-            android:textColor="#0047AB" android:textStyle="bold"
-            android:textSize="18sp"/>
+                    <!-- 5. Estatus -->
+                    <TextView
+                        android:id="@+id/estatus_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Estatus:"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/estatus_valor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="20dp"/>
 
-        <TextView
-            android:id="@+id/cliente_label"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Cliente:"
-            android:textStyle="bold"
-            android:textColor="#002B59"
-            android:textSize="16sp"/>
+                    <!-- 6. Cliente -->
+                    <TextView
+                        android:id="@+id/cliente_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Cliente:"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#0047AB"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView
+                        android:id="@+id/cliente_valor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#002B59"
+                        android:layout_marginBottom="32dp"/>
 
-        <TextView
-            android:id="@+id/cliente_valor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="[Valor del Cliente]"
-            android:layout_marginBottom="24dp"
-            android:textColor="#000000"
-            />
+                    <!-- 7. Botón -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_actualizar_estatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:text="ACTUALIZAR ESTATUS"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:backgroundTint="#0004C5"
+                        app:cornerRadius="12dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:elevation="4dp"/>
 
-        <Button
-            android:id="@+id/btn_actualizar_estatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:text="ACTUALIZAR ESTATUS"
-            android:backgroundTint="#0047AB" android:fontFamily="sans-serif-medium"
-            android:textColor="@android:color/white"
-            android:paddingTop="12dp"
-            android:paddingBottom="12dp"/>
+                </LinearLayout>
 
-    </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-</ScrollView>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>
